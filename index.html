@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Arcana — 78-Card Tarot Reading Deck</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./src/styles/main.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-sigil" aria-hidden="true">✦</span>
+        <div>
+          <h1 class="brand-title">Arcana</h1>
+          <p class="brand-sub">78-Card Rider-Waite-Smith Tarot Deck</p>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="tablist" aria-label="Main sections">
+        <button
+          type="button"
+          class="nav-tab is-active"
+          role="tab"
+          aria-selected="true"
+          data-action="switch-tab"
+          data-tab="reading"
+        >
+          Reading Table
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          data-action="switch-tab"
+          data-tab="explorer"
+        >
+          Deck Explorer
+        </button>
+        <button
+          type="button"
+          class="nav-tab"
+          role="tab"
+          aria-selected="false"
+          data-action="switch-tab"
+          data-tab="journal"
+        >
+          Journal
+          <span id="journal-count-badge" class="nav-badge" hidden>0</span>
+        </button>
+      </nav>
+    </header>
+
+    <main id="app-root" class="main-container"></main>
+
+    <script type="module" src="./src/app.js"></script>
+  </body>
+</html>

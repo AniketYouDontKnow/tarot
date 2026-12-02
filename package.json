@@ -1,0 +1,11 @@
+{
+  "name": "arcana-tarot-deck",
+  "version": "1.0.0",
+  "description": "Interactive 78-card Rider-Waite-Smith Tarot reading deck with bespoke SVG artwork, spreads, deck explorer, and reading journal.",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.js",
+    "test:coverage": "node --test --experimental-test-coverage tests/*.test.js"
+  }
+}
