@@ -733,6 +733,142 @@ body {
   color: var(--gold-bright);
 }
 
+/* Complete Reading Interpreter Panel */
+.unlock-hint {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+  padding: 0.9rem 1.25rem;
+  border-radius: var(--radius-md);
+  border: 1px dashed var(--border-strong);
+  background: rgba(216, 178, 110, 0.06);
+  color: var(--gold-bright);
+  font-size: 0.92rem;
+}
+
+.interpretation-panel {
+  margin-top: 1.75rem;
+  padding: 1.75rem;
+  border-radius: var(--radius-lg);
+  background:
+    radial-gradient(circle at top right, rgba(216, 178, 110, 0.12), transparent 45%),
+    linear-gradient(180deg, rgba(24, 20, 44, 0.96), rgba(12, 10, 24, 0.98));
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.interpretation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.interpretation-eyebrow {
+  display: block;
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.14em;
+  color: var(--gold);
+  margin-bottom: 0.3rem;
+}
+
+.interpretation-headline {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.45rem;
+  color: var(--gold-bright);
+}
+
+.interpretation-overview {
+  margin: 0 0 1.4rem;
+  font-size: 1.02rem;
+  color: var(--ivory);
+  line-height: 1.65;
+}
+
+.interpretation-chapters {
+  display: grid;
+  gap: 1rem;
+  margin-bottom: 1.35rem;
+}
+
+.chapter-block {
+  padding: 1rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-subtle);
+}
+
+.chapter-title {
+  margin: 0 0 0.4rem;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1rem;
+  color: var(--gold-bright);
+}
+
+.chapter-body {
+  margin: 0;
+  font-size: 0.95rem;
+  color: var(--ivory);
+  line-height: 1.6;
+}
+
+.elemental-note {
+  padding: 0.85rem 1.05rem;
+  margin-bottom: 1.35rem;
+  border-left: 3px solid var(--gold);
+  background: rgba(216, 178, 110, 0.08);
+  border-radius: 0 10px 10px 0;
+  font-size: 0.93rem;
+  color: var(--ivory);
+}
+
+.guidance-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 0.85rem;
+  margin-bottom: 1.35rem;
+}
+
+.guidance-card {
+  padding: 0.95rem 1.05rem;
+  border-radius: var(--radius-md);
+  background: rgba(9, 8, 18, 0.6);
+  border: 1px solid var(--border-subtle);
+}
+
+.guidance-label {
+  display: inline-block;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--gold-bright);
+  margin-bottom: 0.35rem;
+}
+
+.guidance-text {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--ivory);
+}
+
+.interpretation-affirmation {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-subtle);
+  text-align: center;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.25rem;
+  font-style: italic;
+  color: var(--gold-bright);
+}
+
 /* Deck Explorer */
 .explorer-toolbar {
   display: flex;

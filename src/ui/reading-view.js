@@ -1,5 +1,6 @@
 import { SPREADS, getSpreadById } from '../data/spreads.js';
 import { synthesizeReading } from '../engine/deck-engine.js';
+import { interpretReading } from '../engine/reading-interpreter.js';
 import { renderCardBackSvg } from '../art/card-svg.js';
 import { escapeHtml, renderCardDetailHtml, renderSpreadCardHtml } from './card-renderer.js';
 
@@ -91,6 +92,79 @@ function renderSynthesisBarHtml(reading) {
         ${elBadges}
       </div>
     </div>
+  `;
+}
+
+function renderInterpretationPanelHtml(reading, state) {
+  const interpretation = interpretReading(reading);
+  if (!interpretation) {
+    const remaining = reading.cards.filter((c) => !c.revealed).length;
+    return `
+      <div class="unlock-hint">
+        <span>✦</span>
+        <span>Reveal ${remaining} more ${remaining === 1 ? 'card' : 'cards'} to unlock your complete synthesized reading.</span>
+      </div>
+    `;
+  }
+
+  return `
+    <section class="interpretation-panel" aria-live="polite">
+      <div class="interpretation-head">
+        <div>
+          <span class="interpretation-eyebrow">✦ Complete Reading Interpretation</span>
+          <h3 class="interpretation-headline">${escapeHtml(interpretation.headline)}</h3>
+        </div>
+        <button
+          type="button"
+          class="btn btn-secondary btn-sm ${state.copiedInterpretation ? 'is-saved' : ''}"
+          data-action="copy-interpretation"
+        >
+          ${state.copiedInterpretation ? '✓ Copied' : 'Copy Reading'}
+        </button>
+      </div>
+
+      <p class="interpretation-overview">${escapeHtml(interpretation.overview)}</p>
+
+      <div class="interpretation-chapters">
+        ${interpretation.chapters
+          .map(
+            (chapter) => `
+              <article class="chapter-block">
+                <h4 class="chapter-title">${escapeHtml(chapter.title)}</h4>
+                <p class="chapter-body">${escapeHtml(chapter.body)}</p>
+              </article>
+            `
+          )
+          .join('')}
+      </div>
+
+      ${
+        interpretation.elementalInsight
+          ? `
+            <div class="elemental-note">
+              <strong>Elemental Balance:</strong> ${escapeHtml(interpretation.elementalInsight)}
+            </div>
+          `
+          : ''
+      }
+
+      <div class="guidance-grid">
+        ${interpretation.guidance
+          .map(
+            (item) => `
+              <div class="guidance-card">
+                <span class="guidance-label">${escapeHtml(item.label)}</span>
+                <p class="guidance-text">${escapeHtml(item.text)}</p>
+              </div>
+            `
+          )
+          .join('')}
+      </div>
+
+      <blockquote class="interpretation-affirmation">
+        “${escapeHtml(interpretation.closingAffirmation)}”
+      </blockquote>
+    </section>
   `;
 }
 
@@ -214,8 +288,10 @@ export function renderReadingView(state) {
                       })}
                     </section>
                   `
-                  : `<p class="table-hint">Click any face-down card to reveal it, then select any revealed card to read its full interpretation.</p>`
+                  : `<p class="table-hint">Click any face-down card to reveal it, then select any revealed card to inspect its individual symbolism.</p>`
               }
+
+              ${renderInterpretationPanelHtml(reading, state)}
             </section>
           `
       }

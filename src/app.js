@@ -7,6 +7,10 @@ import {
   revealAllCards,
 } from './engine/deck-engine.js';
 import {
+  interpretReading,
+  formatInterpretationAsText,
+} from './engine/reading-interpreter.js';
+import {
   createJournalStore,
   serializeReadingForJournal,
 } from './engine/journal-store.js';
@@ -27,6 +31,7 @@ let state = {
   activeReading: null,
   selectedSlotIndex: null,
   savedCurrentReading: false,
+  copiedInterpretation: false,
   explorerFilter: 'all',
   explorerQuery: '',
   explorerSelectedCardId: null,
@@ -110,6 +115,7 @@ function handleDeal(selectedCards = null) {
     selectedSlotIndex: null,
     manualPicks: [],
     savedCurrentReading: false,
+    copiedInterpretation: false,
   });
 }
 
@@ -189,6 +195,21 @@ function handleAction(target) {
           journalEntries: nextEntries,
           savedCurrentReading: true,
         });
+      }
+      break;
+    case 'copy-interpretation':
+      if (state.activeReading) {
+        const report = interpretReading(state.activeReading);
+        const text = formatInterpretationAsText(state.activeReading, report);
+        if (text && navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(
+            () => {
+              setState({ copiedInterpretation: true });
+              setTimeout(() => setState({ copiedInterpretation: false }), 2200);
+            },
+            () => {}
+          );
+        }
       }
       break;
     case 'new-reading':
