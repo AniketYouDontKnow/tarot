@@ -640,6 +640,83 @@ body {
   margin-top: 0.75rem;
 }
 
+/* Sequential Card-by-Card Reading Layout */
+.picked-preview {
+  margin-top: 2rem;
+  text-align: left;
+}
+
+.reading-sequence {
+  display: flex;
+  flex-direction: column;
+  gap: 1.35rem;
+  margin-top: 0.75rem;
+}
+
+.sequence-row {
+  display: grid;
+  grid-template-columns: 185px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+  padding: 1.35rem 1.5rem;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(155deg, rgba(24, 21, 45, 0.92), rgba(14, 12, 27, 0.96));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 14px 32px rgba(0, 0, 0, 0.36);
+  transition: border-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.sequence-row.is-revealed {
+  border-color: rgba(226, 189, 116, 0.42);
+}
+
+.sequence-row.is-next {
+  border-color: var(--gold-bright);
+  box-shadow: 0 0 0 1px rgba(243, 215, 155, 0.25), 0 16px 36px rgba(0, 0, 0, 0.42);
+}
+
+.sequence-card-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.sequence-tarot-card {
+  max-width: 175px;
+}
+
+.sequence-meaning-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.unrevealed-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 220px;
+  gap: 0.55rem;
+  padding: 0.5rem 0;
+}
+
+.unrevealed-title {
+  margin: 0;
+  font-family: 'Cinzel', Georgia, serif;
+  font-size: 1.35rem;
+  color: var(--gold-bright);
+}
+
+.unrevealed-prompt {
+  margin: 0 0 0.65rem;
+  color: var(--muted);
+  font-size: 0.96rem;
+  max-width: 52ch;
+}
+
 /* Detail Interpretation Drawer */
 .detail-drawer {
   margin-top: 1.5rem;
@@ -1053,13 +1130,21 @@ body {
 }
 
 @media (max-width: 720px) {
-  .detail-grid {
+  .detail-grid,
+  .sequence-row {
     grid-template-columns: 1fr;
   }
 
-  .detail-card-frame {
+  .detail-card-frame,
+  .sequence-tarot-card {
     max-width: 190px;
     margin: 0 auto;
+  }
+
+  .unrevealed-panel {
+    min-height: auto;
+    align-items: center;
+    text-align: center;
   }
 
   .fan-card {

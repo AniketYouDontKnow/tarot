@@ -101,18 +101,35 @@ function handleShuffle() {
   }, 520);
 }
 
-function handleDeal(selectedCards = null) {
+function handleDeal(manualPicks = null) {
   const spread = getSpreadById(state.spreadId);
-  const reading = createReading({
+  const selectedCards = manualPicks ? manualPicks.map((p) => p.card) : null;
+  let reading = createReading({
     deck: state.workingDeck,
     spread,
     question: state.question,
     allowReversals: state.allowReversals,
     selectedCards,
   });
+
+  if (manualPicks) {
+    reading = {
+      ...reading,
+      cards: reading.cards.map((slot, idx) => ({
+        ...slot,
+        reversed: manualPicks[idx].reversed,
+        revealed: true,
+      })),
+    };
+  } else {
+    // Auto-reveal Card 1 so the user immediately sees Card 1 + its meaning,
+    // then reveals each following card smoothly in sequence.
+    reading = revealCardAt(reading, 0);
+  }
+
   setState({
     activeReading: reading,
-    selectedSlotIndex: null,
+    selectedSlotIndex: 0,
     manualPicks: [],
     savedCurrentReading: false,
     copiedInterpretation: false,
@@ -122,10 +139,11 @@ function handleDeal(selectedCards = null) {
 function handlePickFanCard(cardIndex) {
   const spread = getSpreadById(state.spreadId);
   const pickedCard = state.workingDeck[cardIndex];
-  if (!pickedCard || state.manualPicks.some((c) => c.id === pickedCard.id)) {
+  if (!pickedCard || state.manualPicks.some((pick) => pick.card.id === pickedCard.id)) {
     return;
   }
-  const nextPicks = [...state.manualPicks, pickedCard];
+  const reversed = state.allowReversals ? Math.random() < 0.28 : false;
+  const nextPicks = [...state.manualPicks, { card: pickedCard, reversed }];
   if (nextPicks.length >= spread.positions.length) {
     handleDeal(nextPicks);
     return;

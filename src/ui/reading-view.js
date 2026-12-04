@@ -2,7 +2,7 @@ import { SPREADS, getSpreadById } from '../data/spreads.js';
 import { synthesizeReading } from '../engine/deck-engine.js';
 import { interpretReading } from '../engine/reading-interpreter.js';
 import { renderCardBackSvg } from '../art/card-svg.js';
-import { escapeHtml, renderCardDetailHtml, renderSpreadCardHtml } from './card-renderer.js';
+import { escapeHtml, renderSequentialCardRowHtml } from './card-renderer.js';
 
 const FAN_DISPLAY_COUNT = 21;
 
@@ -15,7 +15,7 @@ function renderFanPickerHtml(state) {
 
   const fanCards = Array.from({ length: FAN_DISPLAY_COUNT }, (_, idx) => {
     const deckCard = state.workingDeck[idx];
-    const isPicked = state.manualPicks.some((c) => c.id === deckCard.id);
+    const isPicked = state.manualPicks.some((pick) => pick.card.id === deckCard.id);
     const ratio = (idx / (FAN_DISPLAY_COUNT - 1)) * 2 - 1; // -1 to 1
     const angle = (ratio * 28).toFixed(1);
     const liftY = (Math.abs(ratio) * Math.abs(ratio) * 26).toFixed(1);
@@ -34,13 +34,37 @@ function renderFanPickerHtml(state) {
     `;
   }).join('');
 
+  const pickedSequenceHtml =
+    pickedCount > 0
+      ? `
+        <div class="picked-preview">
+          <div class="reading-sequence">
+            ${state.manualPicks
+              .map((pick, idx) =>
+                renderSequentialCardRowHtml(
+                  {
+                    slotIndex: idx,
+                    position: spread.positions[idx],
+                    card: pick.card,
+                    reversed: pick.reversed,
+                    revealed: true,
+                  },
+                  { totalCards: needed }
+                )
+              )
+              .join('')}
+          </div>
+        </div>
+      `
+      : '';
+
   return `
     <section class="fan-stage" aria-label="Choose cards from the shuffled deck">
       <div class="fan-prompt">
         <p class="fan-instruction">
           ${
             remaining > 0
-              ? `Draw <strong>${remaining}</strong> ${remaining === 1 ? 'card' : 'cards'} for <em>${escapeHtml(nextPosition.label)}</em> — or click <strong>Deal Spread</strong>.`
+              ? `Pick card <strong>${pickedCount + 1} of ${needed}</strong> for <em>${escapeHtml(nextPosition.label)}</em> — or click <strong>Deal Spread</strong>.`
               : 'All cards chosen!'
           }
         </p>
@@ -55,6 +79,7 @@ function renderFanPickerHtml(state) {
         </div>
       </div>
       <div class="fan-arc">${fanCards}</div>
+      ${pickedSequenceHtml}
     </section>
   `;
 }
@@ -172,10 +197,9 @@ export function renderReadingView(state) {
   const spread = getSpreadById(state.spreadId);
   const reading = state.activeReading;
   const allRevealed = reading ? reading.cards.every((c) => c.revealed) : false;
-  const selectedSlot =
-    reading && state.selectedSlotIndex !== null
-      ? reading.cards[state.selectedSlotIndex]
-      : null;
+  const nextUnrevealedIndex = reading
+    ? reading.cards.findIndex((c) => !c.revealed)
+    : -1;
 
   return `
     <div class="reading-layout">
@@ -268,28 +292,16 @@ export function renderReadingView(state) {
 
               ${renderSynthesisBarHtml(reading)}
 
-              <div class="spread-board layout-${escapeHtml(reading.layout)}">
+              <div class="reading-sequence">
                 ${reading.cards
                   .map((slot) =>
-                    renderSpreadCardHtml(slot, {
-                      selected: state.selectedSlotIndex === slot.slotIndex,
+                    renderSequentialCardRowHtml(slot, {
+                      isNextToReveal: slot.slotIndex === nextUnrevealedIndex,
+                      totalCards: reading.cards.length,
                     })
                   )
                   .join('')}
               </div>
-
-              ${
-                selectedSlot && selectedSlot.revealed
-                  ? `
-                    <section class="detail-drawer" aria-live="polite">
-                      ${renderCardDetailHtml(selectedSlot.card, {
-                        reversed: selectedSlot.reversed,
-                        position: selectedSlot.position,
-                      })}
-                    </section>
-                  `
-                  : `<p class="table-hint">Click any face-down card to reveal it, then select any revealed card to inspect its individual symbolism.</p>`
-              }
 
               ${renderInterpretationPanelHtml(reading, state)}
             </section>
